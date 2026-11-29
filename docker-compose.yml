@@ -1,0 +1,73 @@
+# Infrastructure for SciAmHRAG: three databases, each with a different job.
+#
+#   postgres  structured metadata: articles, authors, sections, chunks
+#   qdrant    vector store: one embedding per chunk (semantic search)
+#   falkordb  knowledge graph: ontology classes, concepts and their relations
+#
+# Ollama (the local LLM) is NOT part of this file. It is an external prerequisite
+# reachable at SCIAM_OLLAMA_HOST (default http://localhost:11434), see Modelfile.
+#
+# Secrets and paths come from .env (copy .env.example). Nothing sensitive lives here.
+# Ports are bound to 127.0.0.1 on purpose: Qdrant and FalkorDB run without
+# authentication, and Docker publishes ports on all interfaces by default,
+# bypassing host firewalls such as ufw.
+#
+# Images are pinned by digest. The digests were resolved from the :latest tags
+# (qdrant, falkordb) and from postgres:15 on 2026-11-23. To update, pull the new
+# image, read its digest with `docker image inspect --format '{{index .RepoDigests 0}}' <image>`
+# and replace it here.
+
+name: sciamhrag
+
+services:
+  postgres:
+    image: postgres:15@sha256:86d2fe3ed4d43250d2865b551fca46478361c4cd7e359939ad6e8663be274f3a
+    container_name: sciam_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sciam_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TZ: Europe/Madrid
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ${INFRA_DATA_DIR:-./infra_data}/postgres:/var/lib/postgresql/data
+      # Runs only on the first start, when the data directory is empty.
+      - ./src/db/schema_postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - sciam_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-sciam_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46
+    container_name: sciam_vector_db
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - ${INFRA_DATA_DIR:-./infra_data}/qdrant:/qdrant/storage
+    networks:
+      - sciam_net
+    healthcheck:
+      # The image has bash but no curl, so this only checks that the port accepts connections.
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  falkordb:
+    image: falkordb/falkordb@sha256:46b6bbf2a9e6a5f38eb37278cc1cc22eaf4bdfed14c01999f81901ff3a116f5a
+    container_name: sciam_graph_db
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ${INFRA_DATA_DIR:-./infra_data}/falkor:/var/lib/falkordb/data
+    networks:
+      - sciam_net
+
+networks:
+  sciam_net:
+    driver: bridge

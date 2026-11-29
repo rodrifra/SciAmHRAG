@@ -1,0 +1,20 @@
+# Runtime dependencies. Versions are the ones the project was last run with:
+# Python 3.14.6, Debian, NVIDIA driver 595 (CUDA 13.2), RTX 5090 Laptop (sm_120).
+#
+# marker-pdf is only needed to preprocess PDFs (see docs/ingestion.md), and
+# pytest only to run the tests. Both are installed with everything else.
+#
+# Not listed here: Ollama and the LLM weights (external, see Modelfile).
+
+falkordb==1.8.2
+gradio==6.32.0
+owlready2==0.51
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+qdrant-client==1.16.2
+requests==2.34.2
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.24.0
+marker-pdf==2.2.1
+pytest==9.2.0

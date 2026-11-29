@@ -1,0 +1,632 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="urn:absolute:h/"
+     xml:base="urn:absolute:h/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://sciam.kg/ontology#"/>
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://sciam.kg/ontology#about -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#about">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#contradicts -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#contradicts">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#Article"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#discusses -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#discusses">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#hasPrimaryArea -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#hasPrimaryArea">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#relatesTo -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#relatesTo">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#subtopicOf -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#subtopicOf">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#supports -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#supports">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#Article"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#translationOf -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#translationOf">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#Article"/>
+    </owl:ObjectProperty>
+
+
+    <!-- http://sciam.kg/ontology#writtenBy -->
+
+    <owl:ObjectProperty rdf:about="http://sciam.kg/ontology#writtenBy">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://sciam.kg/ontology#Author"/>
+    </owl:ObjectProperty>
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://sciam.kg/ontology#article_id -->
+
+    <owl:DatatypeProperty rdf:about="http://sciam.kg/ontology#article_id">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+
+    <!-- http://sciam.kg/ontology#author_id -->
+
+    <owl:DatatypeProperty rdf:about="http://sciam.kg/ontology#author_id">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+
+    <!-- http://sciam.kg/ontology#concept_id -->
+
+    <owl:DatatypeProperty rdf:about="http://sciam.kg/ontology#concept_id">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+
+    <!-- http://sciam.kg/ontology#confidence -->
+
+    <owl:DatatypeProperty rdf:about="http://sciam.kg/ontology#confidence">
+        <rdfs:domain rdf:resource="http://sciam.kg/ontology#Article"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+
+    <!-- http://sciam.kg/ontology#name -->
+
+    <owl:DatatypeProperty rdf:about="http://sciam.kg/ontology#name">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- Roots -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Article"/>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Author"/>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ScientificConcept"/>
+
+
+    <!-- ==================== NaturalScience ==================== -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#NaturalScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:Class>
+
+    <!-- Physics and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Physics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#NaturalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AstrophysicsCosmology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#TheoreticalPhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#StringTheory">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TheoreticalPhysics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#QuantumMechanics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ParticlePhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#NuclearPhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#CondensedMatterPhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#FluidDynamics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AtmosphericPhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Photonics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#SpacePhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PlasmaPhysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Electromagnetism">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Physics"/>
+    </owl:Class>
+
+    <!-- Chemistry and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Chemistry">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#NaturalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PhysicalChemistry">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Chemistry"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AnalyticalChemistry">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Chemistry"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Biochemistry">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Chemistry"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Astrochemistry">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Chemistry"/>
+    </owl:Class>
+
+    <!-- Mathematics and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Mathematics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#NaturalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Statistics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Mathematics"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#GameTheory">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Mathematics"/>
+    </owl:Class>
+
+
+    <!-- ==================== LifeHealthScience ==================== -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#LifeHealthScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:Class>
+
+    <!-- Biology and subclasses (renamed from BiologyGenetics) -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Biology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#LifeHealthScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Genetics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Genomics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#CellBiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#MolecularBiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Microbiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Entomology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PlantPathology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AquacultureScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Physiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Anatomy">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ExperimentalBiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EvolutionaryBiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Ecology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Biology"/>
+    </owl:Class>
+
+    <!-- Medicine and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Medicine">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#LifeHealthScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#MedicalImaging">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ClinicalResearch">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Epidemiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Pharmacology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Immunology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Virology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Ophthalmology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Medicine"/>
+    </owl:Class>
+
+    <!-- Other LifeHealthScience -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Neuroscience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#LifeHealthScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EcologyZoology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#LifeHealthScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#MarineBiology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EcologyZoology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PublicHealth">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#LifeHealthScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Agriculture">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#LifeHealthScience"/>
+    </owl:Class>
+
+
+    <!-- ==================== EarthEnvironmentalScience ==================== -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EarthEnvironmentalScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Climatology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Oceanography">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AtmosphericScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Meteorology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#WaterResourceScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Geography">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EnvironmentalPolicy">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EnvironmentalEngineering">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EnvironmentalHealthScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <!-- Geology and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Geology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Geophysics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Volcanology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Geomorphology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Geochronology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Paleontology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Glaciology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Seismology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Geology"/>
+    </owl:Class>
+
+    <!-- PlanetaryScience and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PlanetaryScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EarthEnvironmentalScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Planetology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#PlanetaryScience"/>
+    </owl:Class>
+
+
+    <!-- ==================== TechnologyScience ==================== -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#TechnologyScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ComputerScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#DataScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ArtificialIntelligence">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Robotics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#MaterialsScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#InformationScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#SanitationTechnology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#TransportationScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Nanotechnology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Biotechnology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <!-- Engineering and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Engineering">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AerospaceEngineering">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Engineering"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#NuclearEngineering">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Engineering"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Bioengineering">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Engineering"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#BiomedicalEngineering">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Engineering"/>
+    </owl:Class>
+
+    <!-- EnergyScience and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EnergyScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#TechnologyScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EnergyEfficiency">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#EnergyScience"/>
+    </owl:Class>
+
+
+    <!-- ==================== SocialHumanScience ==================== -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#SocialHumanScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#ScientificConcept"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#ScienceSociology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#EducationAndTraining">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Criminology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Architecture">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#SocialChoiceTheory">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PoliticalPhilosophy">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#PoliticalScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#CitizenScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Economics">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#BusinessScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <!-- Psychology and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Psychology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#CognitiveScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#Psychology"/>
+    </owl:Class>
+
+    <!-- AnthropologyArchaeology and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#AnthropologyArchaeology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#Paleoanthropology">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#AnthropologyArchaeology"/>
+    </owl:Class>
+
+    <!-- HistoryOfScience and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#HistoryOfScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#History">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#HistoryOfScience"/>
+    </owl:Class>
+
+    <!-- UrbanScience and subclasses -->
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#UrbanScience">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#SocialHumanScience"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://sciam.kg/ontology#UrbanPlanning">
+        <rdfs:subClassOf rdf:resource="http://sciam.kg/ontology#UrbanScience"/>
+    </owl:Class>
+
+</rdf:RDF>
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->

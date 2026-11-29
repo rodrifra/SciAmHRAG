@@ -1,0 +1,32 @@
+# Modelfile for the local LLM used by the project.
+#
+# Base model: Qwen3-30B-A3B-Instruct-2507 (Apache-2.0), quantization Q4_K_M.
+# The weights are NOT included in this repository. Download any Q4_K_M GGUF of
+# that model, place it next to this file (or edit the FROM path) and run:
+#
+#   ollama create qwen3_30b_q4_k_m -f Modelfile
+#
+# The model name must match OLLAMA_MODEL_MAIN / OLLAMA_MODEL_CLEAN in config.py.
+#
+# num_ctx is limited to 24576 on purpose: on a 24 GB GPU the weights (~17 GB)
+# leave room for roughly that much KV cache. Increase it only if you have more VRAM.
+FROM ./Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+
+PARAMETER num_ctx 24576
+PARAMETER num_gpu 99
+PARAMETER temperature 0.2
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER min_p 0
+PARAMETER repeat_penalty 1
+PARAMETER presence_penalty 1.5
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER stop "<|im_start|>"
+
+TEMPLATE """<|im_start|>system
+{{ .System }}<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+{{ .Response }}<|im_end|>"""

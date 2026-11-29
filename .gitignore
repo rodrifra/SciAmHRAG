@@ -1,0 +1,43 @@
+# Whitelist .gitignore: everything is ignored unless it is listed below.
+# To publish a new file, add it here. Check with: git check-ignore -v <path>
+*
+
+# Root files
+!.gitignore
+!LICENSE
+!README.md
+!requirements.txt
+!.env.example
+!docker-compose.yml
+!Modelfile
+!config.py
+!ontology_config.py
+!app.py
+!smoke_test.py
+!smoke_test_summary.py
+
+# Directories (git does not descend into an ignored directory, so each level
+# must be un-ignored explicitly)
+!scripts/
+!scripts/*.sh
+!ontology/
+!ontology/sciam.rdf
+!src/
+!src/**/
+!src/**/*.py
+!src/db/*.sql
+!tests/
+!tests/**/
+!tests/**/*.py
+!docs/
+!docs/**
+
+# Safety net, evaluated last: these must never be tracked even if a pattern
+# above would match them.
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*_old*
+*.py_
